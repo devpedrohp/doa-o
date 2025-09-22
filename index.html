@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Doações - Conectando Quem Quer Ajudar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Página inicial (visível por padrão) -->
+    <div id="home-page">
+        <header>
+            <div class="container">
+                <h1>Conectando doadores e quem mais precisa</h1>
+                <div class="cta-buttons">
+                    <button class="btn btn-donate" onclick="openModal('donateModal')">
+                        <i class="fas fa-hand-holding-heart"></i> Quero Doar
+                    </button>
+                    <button class="btn btn-receive" onclick="openModal('receiveModal')">
+                        <i class="fas fa-hands-helping"></i> Preciso Receber
+                    </button>
+                    <button class="btn btn-transport" onclick="openModal('transportModal')">
+                        <i class="fas fa-truck"></i> Quero Transportar
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">Como funciona</h2>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3 class="feature-title">Doar</h3>
+                        <p class="feature-text">Faça uma doação e ajude quem mais precisa</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-hands"></i>
+                        </div>
+                        <h3 class="feature-title">Receber</h3>
+                        <p class="feature-text">Cadastre-se e diga o que você precisa</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3 class="feature-title">Transportar</h3>
+                        <p class="feature-text">Ajude a levar as doações para quem precisa</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <div class="container">
+                <p>© 2024 Plataforma de Doações</p>
+            </div>
+        </footer>
+        
+        <!-- Modal para Doar -->
+        <div id="donateModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('donateModal')">&times;</span>
+                <h2 class="form-title">Formulário de Doação</h2>
+                <form id="donateForm">
+                    <div class="form-group">
+                        <label for="donorName">Nome Completo</label>
+                        <input type="text" id="donorName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorEmail">E-mail</label>
+                        <input type="email" id="donorEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorPhone">Telefone</label>
+                        <input type="tel" id="donorPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donationType">Tipo de Doação</label>
+                        <select id="donationType" class="form-control" required>
+                            <option value="">Selecione o tipo de doação</option>
+                            <option value="food">Alimentos</option>
+                            <option value="clothes">Roupas</option>
+                            <option value="furniture">Móveis</option>
+                            <option value="electronics">Eletrônicos</option>
+                            <option value="hygiene">Produtos de Higiene</option>
+                            <option value="other">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="donationDescription">Descrição da Doação</label>
+                        <textarea id="donationDescription" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorAddress">Localização (Endereço)</label>
+                        <input type="text" id="donorAddress" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pickupPreference">Preferência de Retirada</label>
+                        <select id="pickupPreference" class="form-control" required>
+                            <option value="">Selecione uma opção</option>
+                            <option value="pickup">Posso levar até um ponto de coleta</option>
+                            <option value="need_pickup">Preciso que retirem em meu endereço</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Enviar Doação</button>
+                </form>
+                <p class="form-footer">Entraremos em contato em até 48 horas para confirmar sua doação.</p>
+            </div>
+        </div>
+        
+        <!-- Modal para Receber -->
+        <div id="receiveModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('receiveModal')">&times;</span>
+                <h2 class="form-title">Formulário para Receber Doação</h2>
+                <form id="receiveForm">
+                    <div class="form-group">
+                        <label for="receiverName">Nome Completo</label>
+                        <input type="text" id="receiverName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="receiverEmail">E-mail</label>
+                        <input type="email" id="receiverEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="receiverPhone">Telefone</label>
+                        <input type="tel" id="receiverPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="receiverAddress">Endereço Completo</label>
+                        <input type="text" id="receiverAddress" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="receiverNeeds">O que você precisa?</label>
+                        <select id="receiverNeeds" class="form-control" required>
+                            <option value="">Selecione o que precisa</option>
+                            <option value="food">Alimentos</option>
+                            <option value="clothes">Roupas</option>
+                            <option value="furniture">Móveis</option>
+                            <option value="electronics">Eletrônicos</option>
+                            <option value="hygiene">Produtos de Higiene</option>
+                            <option value="other">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="receiverDescription">Descreva sua situação e necessidades</label>
+                        <textarea id="receiverDescription" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="familyMembers">Número de pessoas na família</label>
+                        <input type="number" id="familyMembers" class="form-control" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Solicitar Ajuda</button>
+                </form>
+                <p class="form-footer">Analisaremos seu cadastro e entraremos em contato em breve.</p>
+            </div>
+        </div>
+        
+        <!-- Modal para Transportar -->
+        <div id="transportModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('transportModal')">&times;</span>
+                <h2 class="form-title">Formulário para Transportador</h2>
+                <form id="transportForm">
+                    <div class="form-group">
+                        <label for="transporterName">Nome Completo</label>
+                        <input type="text" id="transporterName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transporterEmail">E-mail</label>
+                        <input type="email" id="transporterEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transporterPhone">Telefone</label>
+                        <input type="tel" id="transporterPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicleType">Tipo de Veículo</label>
+                        <select id="vehicleType" class="form-control" required>
+                            <option value="">Selecione o tipo de veículo</option>
+                            <option value="car">Carro</option>
+                            <option value="motorcycle">Moto</option>
+                            <option value="van">Van</option>
+                            <option value="truck">Caminhão</option>
+                            <option value="bicycle">Bicicleta</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transportCapacity">Capacidade de Carga (kg)</label>
+                        <input type="number" id="transportCapacity" class="form-control" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transportRegion">Regiões que atende</label>
+                        <input type="text" id="transportRegion" class="form-control" placeholder="Ex: Zona Sul, Centro, ABC" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="availability">Disponibilidade</label>
+                        <select id="availability" class="form-control" required>
+                            <option value="">Selecione sua disponibilidade</option>
+                            <option value="weekdays">Dias de semana</option>
+                            <option value="weekends">Finais de semana</option>
+                            <option value="both">Ambos</option>
+                            <option value="flexible">Horários flexíveis</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Cadastrar como Transportador</button>
+                </form>
+                <p class="form-footer">Entraremos em contato quando houver necessidade de transporte na sua região.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard (inicialmente oculto) -->
+    <div id="dashboard" class="hidden">
+        <div class="dashboard-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">Plataforma de Doações</div>
+                    <nav class="nav-links">
+                        <a href="#" class="active">Início</a>
+                        <a href="#">Doações</a>
+                        <a href="#">Solicitações</a>
+                        <a href="#">Transportes</a>
+                        <a href="#">Mensagens</a>
+                    </nav>
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">M</div>
+                        <span id="userName">Maria Silva</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <main class="container dashboard-main">
+            <h1 class="dashboard-title" id="dashboardTitle">Painel de Controle</h1>
+            <p class="dashboard-subtitle" id="dashboardSubtitle">Acompanhe suas atividades em um único lugar</p>
+            
+            <div class="dashboard-content">
+                <aside class="sidebar">
+                    <h2 class="sidebar-title">Menu</h2>
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active"><i class="fas fa-home"></i> Visão Geral</a></li>
+                        <li><a href="#"><i class="fas fa-gift"></i> Minhas Doações</a></li>
+                        <li><a href="#"><i class="fas fa-hands-helping"></i> Minhas Solicitações</a></li>
+                        <li><a href="#"><i class="fas fa-truck"></i> Meus Transportes</a></li>
+                        <li><a href="#"><i class="fas fa-heart"></i> Itens Favoritos</a></li>
+                        <li><a href="#"><i class="fas fa-comment"></i> Mensagens</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Configurações</a></li>
+                        <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Sair</a></li>
+                    </ul>
+                </aside>
+                
+                <div class="main-content">
+                    <div class="content-header">
+                        <h2 class="content-title" id="contentTitle">Minhas Atividades Recentes</h2>
+                        <button class="btn btn-primary" id="actionButton"><i class="fas fa-plus"></i> Nova Doação</button>
+                    </div>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card donate">
+                            <div class="stat-title">Doações Realizadas</div>
+                            <div class="stat-value">12</div>
+                        </div>
+                        <div class="stat-card receive">
+                            <div class="stat-title">Solicitações Ativas</div>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat-card transport">
+                            <div class="stat-title">Transportes Realizados</div>
+                            <div class="stat-value">7</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-bottom: 20px;" id="sectionTitle">Minhas Doações em Andamento</h3>
+                    
+                    <div class="items-grid">
+                        <div class="item-card">
+                            <div class="item-image">
+                                <i class="fas fa-tshirt fa-3x"></i>
+                            </div>
+                            <div class="item-content">
+                                <h4 class="item-title">Roupas Infantis</h4>
+                                <p class="item-desc">Conjunto de roupas para crianças de 5 a 8 anos, em bom estado.</p>
+                                <div class="item-meta">
+                                    <span>Postado: 15/05/2023</span>
+                                    <span class="item-status status-approved">Aprovada</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="item-card">
+                            <div class="item-image">
+                                <i class="fas fa-bread-slice fa-3x"></i>
+                            </div>
+                            <div class="item-content">
+                                <h4 class="item-title">Cesta Básica</h4>
+                                <p class="item-desc">Alimentos não perecíveis para família de até 4 pessoas.</p>
+                                <div class="item-meta">
+                                    <span>Postado: 18/05/2023</span>
+                                    <span class="item-status status-transit">Em Transporte</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="item-card">
+                            <div class="item-image">
+                                <i class="fas fa-book fa-3x"></i>
+                            </div>
+                            <div class="item-content">
+                                <h4 class="item-title">Livros Didáticos</h4>
+                                <p class="item-desc">Coleção de livros para ensino fundamental e médio.</p>
+                                <div class="item-meta">
+                                    <span>Postado: 20/05/2023</span>
+                                    <span class="item-status status-pending">Aguardando</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="container">
+                <p>© 2024 Plataforma de Doações - Conectando quem quer ajudar com quem mais precisa</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
